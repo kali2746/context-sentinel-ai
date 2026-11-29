@@ -4,7 +4,8 @@
 > **Track:** Apps for Software Teams  
 > **Bonus Categories:** Best app with Atlassian MCP (`rovo:mcp`) & Best Agents (Rovo / Assignable Agents)  
 > **App ID:** `ari:cloud:ecosystem::app/2c9d65f8-b96d-480c-9e36-17f1ee8fe103`  
-> **Devpost Project:** [ContextSentinel AI on Devpost](https://devpost.com/software/contextsentinel-ai-pre-flight-architecture-auditor)
+> **Devpost Project:** [ContextSentinel AI on Devpost](https://devpost.com/software/contextsentinel-ai-pre-flight-architecture-auditor)  
+> **Demo Video:** [Watch Official 1080p Demo on YouTube](https://youtu.be/W9LFVsa_hRI)
 
 ---
 
