@@ -17,7 +17,8 @@ import ForgeReconciler, {
   TabPanel,
   Tag,
   TagGroup,
-  Spinner
+  Spinner,
+  Code
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
 
@@ -78,7 +79,7 @@ const ContextSentinelPanel = () => {
             <Lozenge appearance="success">PRE-FLIGHT VERIFIED</Lozenge>
           </Inline>
           <Inline space="space.050" alignBlock="center">
-            <Text>Confidence:</Text>
+            <Text>Confidence Score:</Text>
             <Badge appearance="added">{report.confidenceScore}%</Badge>
           </Inline>
         </Inline>
@@ -110,10 +111,10 @@ const ContextSentinelPanel = () => {
             <Box paddingBlock="space.100">
               <Stack space="space.100">
                 <Text>
-                  <strong>Associative Memory:</strong> {report.teamworkGraph.connectedNodes} nodes traversed across spaces ({report.teamworkGraph.spacesTraversed.join(', ')}).
+                  Associative Memory: {report.teamworkGraph.connectedNodes} nodes traversed across spaces ({report.teamworkGraph.spacesTraversed.join(', ')}).
                 </Text>
                 <Text>
-                  <strong>Incident Recurrence Risk:</strong> {report.teamworkGraph.incidentRecurrenceRisk}
+                  Incident Recurrence Risk: {report.teamworkGraph.incidentRecurrenceRisk}
                 </Text>
                 
                 <Heading size="xsmall">Linked Confluence Architecture Decisions:</Heading>
@@ -122,7 +123,7 @@ const ContextSentinelPanel = () => {
                     <Stack space="space.050">
                       <Inline space="space.100" alignBlock="center">
                         <Tag text={adr.id} />
-                        <Text><strong>{adr.title}</strong></Text>
+                        <Heading size="xxsmall">{adr.title}</Heading>
                         <Lozenge appearance="success">{adr.status}</Lozenge>
                       </Inline>
                       <Text>{adr.summary}</Text>
@@ -143,7 +144,7 @@ const ContextSentinelPanel = () => {
                     <Stack space="space.050">
                       <Inline space="space.100" alignBlock="center">
                         <Lozenge appearance="success">{inv.status}</Lozenge>
-                        <Text><strong>{inv.rule}</strong></Text>
+                        <Heading size="xxsmall">{inv.rule}</Heading>
                         <Badge appearance="primary">{inv.severity}</Badge>
                       </Inline>
                       <Text>{inv.detail}</Text>
@@ -159,11 +160,11 @@ const ContextSentinelPanel = () => {
             <Box paddingBlock="space.100">
               <Stack space="space.100">
                 <Inline space="space.100" alignBlock="center">
-                  <Text><strong>Protocol:</strong> {report.mcpEngine.protocol}</Text>
+                  <Text>Protocol: {report.mcpEngine.protocol}</Text>
                   <Lozenge appearance="inprogress">rovo:mcp ACTIVE</Lozenge>
                 </Inline>
                 <Text>
-                  Exposed MCP tools accessible to <strong>Atlassian Rovo</strong> and external agents (Antigravity, Cursor, Claude Code):
+                  Exposed MCP tools accessible to Atlassian Rovo and external agents (Antigravity, Cursor, Claude Code):
                 </Text>
                 <TagGroup>
                   {report.mcpEngine.exposedTools.map((tool) => (
@@ -171,9 +172,11 @@ const ContextSentinelPanel = () => {
                   ))}
                 </TagGroup>
                 {report.mcpEngine.exposedTools.map((tool) => (
-                  <Text key={tool.name}>
-                    • <code>{tool.name}</code>: {tool.description}
-                  </Text>
+                  <Inline key={tool.name} space="space.050" alignBlock="center">
+                    <Text>•</Text>
+                    <Code>{tool.name}</Code>
+                    <Text>: {tool.description}</Text>
+                  </Inline>
                 ))}
               </Stack>
             </Box>
